@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- Status bar spacer -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+
+  <!-- Hero area -->
+  <view class="hero">
+    <view class="logo">
+      <view class="logo-circle">
+        <text class="logo-text">CP</text>
+      </view>
+    </view>
+    <text class="title">情侣拍</text>
+    <text class="subtitle">让 TA 看到你的镜头</text>
+  </view>
+
+  <!-- Action cards -->
+  <view class="actions">
+    <view class="card card-photographer" bindtap="onCreateRoom" hover-class="card-hover">
+      <view class="card-icon-wrap photographer-icon">
+        <text class="card-icon-char">P</text>
+      </view>
+      <view class="card-body">
+        <text class="card-title">我是拍摄方</text>
+        <text class="card-desc">创建房间，用手机为 TA 拍照</text>
+      </view>
+      <text class="card-arrow">\u203A</text>
+    </view>
+
+    <view class="card card-director" bindtap="onShowJoinPanel" hover-class="card-hover">
+      <view class="card-icon-wrap director-icon">
+        <text class="card-icon-char">D</text>
+      </view>
+      <view class="card-body">
+        <text class="card-title">我是指导方</text>
+        <text class="card-desc">加入房间，实时预览并指导拍摄</text>
+      </view>
+      <text class="card-arrow">\u203A</text>
+    </view>
+  </view>
+
+  <!-- Footer tip -->
+  <view class="footer">
+    <text class="footer-text">拍摄方创建房间后，指导方输入房间号即可实时预览</text>
+  </view>
+
+  <!-- Join panel overlay -->
+  <view class="overlay {{showJoinPanel ? 'show' : ''}}" catchtap="onHideJoinPanel">
+    <view class="join-panel" catchtap="preventBubble">
+      <text class="join-title">加入房间</text>
+      <text class="join-desc">请输入拍摄方分享的 6 位房间号</text>
+      <input
+        class="room-input"
+        type="number"
+        maxlength="6"
+        placeholder="请输入房间号"
+        placeholder-class="input-placeholder"
+        bindinput="onRoomIdInput"
+        value="{{roomIdInput}}"
+        focus="{{showJoinPanel}}"
+      />
+      <button
+        class="join-btn {{roomIdInput.length === 6 ? 'active' : ''}}"
+        bindtap="onJoinRoom"
+        disabled="{{roomIdInput.length !== 6 || joining}}"
+      >
+        {{joining ? '加入中...' : '加入房间'}}
+      </button>
+      <view class="join-cancel" bindtap="onHideJoinPanel">
+        <text>取消</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading overlay -->
+  <view class="loading-overlay {{creating ? 'show' : ''}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">正在创建房间...</text>
+    </view>
+  </view>
+</view>

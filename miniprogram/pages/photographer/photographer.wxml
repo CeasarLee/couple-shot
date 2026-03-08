@@ -1,0 +1,87 @@
+<view class="page">
+  <!-- Live Pusher (camera stream) -->
+  <live-pusher
+    class="pusher"
+    url="{{pusher.url}}"
+    mode="RTC"
+    autopush="{{pusher.autopush}}"
+    enable-camera="{{pusher.enableCamera}}"
+    enable-mic="{{pusher.enableMic}}"
+    front-camera="{{pusher.frontCamera}}"
+    enable-zoom="{{pusher.enableZoom}}"
+    min-bitrate="{{pusher.minBitrate}}"
+    max-bitrate="{{pusher.maxBitrate}}"
+    video-width="{{pusher.videoWidth}}"
+    video-height="{{pusher.videoHeight}}"
+    beauty="{{pusher.beautyLevel}}"
+    whiteness="{{pusher.whitenessLevel}}"
+    orientation="{{pusher.videoOrientation}}"
+    local-mirror="{{pusher.localMirror}}"
+    remote-mirror="{{pusher.enableRemoteMirror}}"
+    audio-quality="{{pusher.audioQuality}}"
+    audio-volume-type="{{pusher.audioVolumeType}}"
+    beauty-style="{{pusher.beautyStyle}}"
+    filter="{{pusher.filter}}"
+    aspect="{{pusher.aspect}}"
+    waiting-image="{{pusher.waitingImage}}"
+    bindstatechange="_pusherStateChangeHandler"
+    bindnetstatus="_pusherNetStatusHandler"
+    binderror="_pusherErrorHandler"
+  ></live-pusher>
+
+  <!-- Flash overlay when capturing -->
+  <view class="flash-overlay {{showFlash ? 'active' : ''}}"></view>
+
+  <!-- Top toolbar -->
+  <view class="toolbar-top" style="padding-top: {{statusBarHeight}}px;">
+    <view class="btn-back" bindtap="onBack">
+      <text class="btn-icon">\u2190</text>
+    </view>
+
+    <view class="room-badge">
+      <text class="room-label">房间</text>
+      <text class="room-number">{{roomId}}</text>
+    </view>
+
+    <view class="status-dot {{connectionStatus}}"></view>
+  </view>
+
+  <!-- Connection status overlay -->
+  <view class="status-overlay" wx:if="{{connectionStatus !== 'connected'}}">
+    <view class="status-card">
+      <view class="status-spinner" wx:if="{{connectionStatus === 'connecting'}}"></view>
+      <text class="status-text">{{statusText}}</text>
+    </view>
+  </view>
+
+  <!-- Bottom controls -->
+  <view class="toolbar-bottom">
+    <!-- Camera switch -->
+    <view class="ctrl-btn" bindtap="onSwitchCamera">
+      <view class="ctrl-icon-wrap">
+        <text class="ctrl-icon-text">翻转</text>
+      </view>
+      <text class="ctrl-label">翻转</text>
+    </view>
+
+    <!-- Manual capture button -->
+    <view class="capture-btn-wrap" bindtap="onManualCapture">
+      <view class="capture-btn">
+        <view class="capture-btn-inner"></view>
+      </view>
+    </view>
+
+    <!-- Flash toggle -->
+    <view class="ctrl-btn" bindtap="onToggleFlashlight">
+      <view class="ctrl-icon-wrap {{flashOn ? 'active' : ''}}">
+        <text class="ctrl-icon-text">闪光</text>
+      </view>
+      <text class="ctrl-label">{{flashOn ? '关闭' : '闪光'}}</text>
+    </view>
+  </view>
+
+  <!-- Remote capture notification -->
+  <view class="remote-capture-toast {{showRemoteToast ? 'show' : ''}}">
+    <text>对方触发了拍照</text>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/photographer/photographer",
+    "pages/director/director"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTitleText": "情侣拍",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF0F0"
+  },
+  "sitemapLocation": "sitemap.json"
+}

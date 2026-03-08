@@ -1,0 +1,92 @@
+<view class="page">
+  <!-- Hidden pusher (required to establish TRTC room connection) -->
+  <live-pusher
+    class="hidden-pusher"
+    url="{{pusher.url}}"
+    mode="RTC"
+    autopush="{{pusher.autopush}}"
+    enable-camera="{{pusher.enableCamera}}"
+    enable-mic="{{pusher.enableMic}}"
+    bindstatechange="_pusherStateChangeHandler"
+    bindnetstatus="_pusherNetStatusHandler"
+    binderror="_pusherErrorHandler"
+  ></live-pusher>
+
+  <!-- Remote video players -->
+  <view class="player-container" wx:if="{{playerList.length > 0}}">
+    <live-player
+      wx:for="{{playerList}}"
+      wx:key="id"
+      class="player"
+      id="{{item.id}}"
+      data-userid="{{item.userID}}"
+      data-streamid="{{item.id}}"
+      data-streamtype="{{item.streamType}}"
+      src="{{item.src}}"
+      mode="{{item.mode}}"
+      autoplay="{{item.autoplay}}"
+      mute-audio="{{item.muteAudio}}"
+      mute-video="{{item.muteVideo}}"
+      orientation="{{item.orientation}}"
+      object-fit="{{item.objectFit}}"
+      min-cache="{{item.minCache}}"
+      max-cache="{{item.maxCache}}"
+      sound-mode="{{item.soundMode}}"
+      enable-recv-message="{{item.enableRecvMessage}}"
+      auto-pause-if-navigate="{{item.autoPauseIfNavigate}}"
+      auto-pause-if-open-native="{{item.autoPauseIfOpenNative}}"
+      bindstatechange="_playerStateChangeHandler"
+      bindfullscreenchange="_playerFullScreenChangeHandler"
+      bindnetstatus="_playerNetStatusHandler"
+      bindaudiovolumenotify="_playerAudioVolumeNotify"
+    ></live-player>
+  </view>
+
+  <!-- No stream placeholder -->
+  <view class="no-stream" wx:if="{{playerList.length === 0}}">
+    <view class="no-stream-inner">
+      <view class="no-stream-icon">
+        <text class="no-stream-icon-text">...</text>
+      </view>
+      <text class="no-stream-title">{{statusText}}</text>
+      <text class="no-stream-desc" wx:if="{{connectionStatus === 'waiting'}}">请让拍摄方打开相机</text>
+    </view>
+  </view>
+
+  <!-- Top toolbar -->
+  <view class="toolbar-top" style="padding-top: {{statusBarHeight}}px;">
+    <view class="btn-back" bindtap="onBack">
+      <text class="btn-icon">\u2190</text>
+    </view>
+
+    <view class="room-badge">
+      <text class="room-label">房间</text>
+      <text class="room-number">{{roomId}}</text>
+    </view>
+
+    <view class="status-dot {{connectionStatus}}"></view>
+  </view>
+
+  <!-- Bottom capture area -->
+  <view class="toolbar-bottom">
+    <view class="capture-area">
+      <view
+        class="capture-btn-wrap {{capturing ? 'capturing' : ''}}"
+        bindtap="onRemoteCapture"
+      >
+        <view class="capture-btn">
+          <view class="capture-btn-inner">
+            <text class="capture-btn-text" wx:if="{{!capturing}}">拍</text>
+            <view class="capture-spinner" wx:if="{{capturing}}"></view>
+          </view>
+        </view>
+      </view>
+      <text class="capture-hint">点击远程拍照</text>
+    </view>
+  </view>
+
+  <!-- Capture result toast -->
+  <view class="result-toast {{showResult ? 'show' : ''}} {{resultSuccess ? 'success' : 'fail'}}">
+    <text>{{resultSuccess ? '拍照成功！已保存到对方相册' : '拍照失败，请重试'}}</text>
+  </view>
+</view>

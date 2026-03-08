@@ -1,0 +1,8 @@
+{
+  "name": "couple-camera-miniprogram",
+  "version": "1.0.0",
+  "description": "情侣拍小程序",
+  "dependencies": {
+    "trtc-wx": "^1.1.14"
+  }
+}
